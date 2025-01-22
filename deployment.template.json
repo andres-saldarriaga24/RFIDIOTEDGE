@@ -1,0 +1,201 @@
+{
+  "$schema-template": "4.0.0",
+  "modulesContent": {
+    "$edgeAgent": {
+      "properties.desired": {
+        "schemaVersion": "1.1",
+        "runtime": {
+          "type": "docker",
+          "settings": {
+            "minDockerVersion": "v1.25",
+            "loggingOptions": "",
+            "registryCredentials": {
+              "wigacontaineriotedge": {
+                "username": "wigaContainerIOTEdge",
+                "password": "topCBIikfKX7QUdms/SYHD7eZLiKn1d=",
+                "address": "wigacontaineriotedge.azurecr.io"
+              }
+            }
+          }
+        },
+        "systemModules": {
+          "edgeAgent": {
+            "type": "docker",
+            "settings": {
+              "image": "mcr.microsoft.com/azureiotedge-agent:1.5",
+              "createOptions": {}
+            }
+          },
+          "edgeHub": {
+            "type": "docker",
+            "status": "running",
+            "restartPolicy": "always",
+            "settings": {
+              "image": "mcr.microsoft.com/azureiotedge-hub:1.5",
+              "createOptions": {
+                "HostConfig": {
+                  "PortBindings": {
+                    "5671/tcp": [
+                      {
+                        "HostPort": "5671"
+                      }
+                    ],
+                    "8883/tcp": [
+                      {
+                        "HostPort": "8883"
+                      }
+                    ],
+                    "443/tcp": [
+                      {
+                        "HostPort": "443"
+                      }
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        },
+        "modules": {
+          "CabinaManager": {
+            "version": "0.1.49-passive",
+            "type": "docker",
+            "status": "running",
+            "restartPolicy": "always",
+            "settings": {
+              "image": "${MODULES.CabinaManager}",
+              "createOptions": {
+                "ExposedPorts": {
+                  "5678/tcp": {}
+                },
+                "HostConfig": {
+                  "Privileged": true,
+                  "Binds": [
+                    "/dev/:/dev/",
+                    "/sys/class/net/eth0/address:/MAC_ETHERNET"
+                  ],
+                  "PortBindings": {
+                    "5678/tcp": [
+                      {
+                        "HostPort": "5678"
+                      }
+                    ]
+                  }
+                }
+              }
+            },
+            "env": {
+              "PRESENCE_SENSOR_PIN": {
+                "value": 2
+              },
+              "DOOR_SENSOR_PIN": {
+                "value": 2
+              },
+              "ANT_USB_PORT": {
+                "value": "[\"ttyUSB2\"]"
+              },
+              "DMX_USB_PORT": {
+                "value": "/dev/ttyUSB1"
+              },
+              "DMX_REF": {
+                "value": "DJ36"
+              },
+              "WAIT_TIME_WF": {
+                "value": 60
+              },
+              "TIME_IN_ERROR": {
+                "value": 30
+              },
+              "allow_yellow_with_open_door": {
+                "value": 0
+              },
+              "CANCEL_BUTTON_PIN": {
+                "value": 16
+              },
+              "AMOUNT_PRINTS": {
+                "value": 1
+              },
+              "OPERATIONAL_MODE": {
+                "value": "portal"
+              },
+              "WAIT_DURATION_ON_SITE": {
+                "value": 5
+              },
+              "TIME_TO_IDLE": {
+                "value": 8
+              },
+              "TIME_TO_WAIT_ON_SITE": {
+                "value": 3
+              },
+              "FUNCTION": {
+                "value": "portal"
+              },
+              "READING_CONFIGURATION": {
+                "value": "passive"
+              },
+              "DATA_READING_PERIOD": {
+                "value": 3
+              },
+              "ANTENNA_TYPE": {
+                "value": "prueba"
+              },
+              "ANTENNA_TYPE_PORT": {
+                "value": "/dev/ttyUSB2"
+              },
+              "ANTENNA_TYPE_BAUDRATE": {
+                "value": 115200
+              },
+              "ANTENNA_TYPE_GPIO_PIN": {
+                "value": 17
+              },
+              "URL_ADDRESS": {
+                "value": "WigaMongo:27017"
+              },
+              "USER": {
+                "value": "wigamongo"
+              },
+              "PASSWORD": {
+                "value": "wigamongo123"
+              },
+              "CLEAR_DATA_STOP": {
+                "value": "1"
+              },
+              "MAX_TAGS": {
+                "value": "100"
+              },
+              "RSSI_MIN": {
+                  "value": -65
+              },
+              "RSSI_MAX": {
+                  "value": 0
+              },
+              "COUNT_MIN": {
+                  "value": 7
+              },
+              "COUNT_MAX": {
+                  "value": 50000000
+              },
+              "URL_CHECK": {
+                  "value": "WiscanIOTHub.azure-devices.net"
+              },
+              "USE_RSSI_COUNT": {
+                  "value": false
+              }
+          }
+        }
+      }
+    }    
+    },
+    "$edgeHub": {
+      "properties.desired": {
+        "schemaVersion": "1.2",
+        "routes": {
+          "CabinaManagerToIoTHub": "FROM /messages/modules/CabinaManager/outputs/* INTO $upstream"
+        },
+        "storeAndForwardConfiguration": {
+          "timeToLiveSecs": 2000000000
+        }
+      }
+    }
+  }
+}
