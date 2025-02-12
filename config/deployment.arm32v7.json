@@ -37,12 +37,12 @@
         },
         "modules": {
           "CabinaManager": {
-            "version": "0.1.49-passive",
+            "version": "0.1.55-passive",
             "type": "docker",
             "status": "running",
             "restartPolicy": "always",
             "settings": {
-              "image": "wigacontaineriotedge.azurecr.io/boothmanager:0.1.49-passive-arm32v7",
+              "image": "wigacontaineriotedge.azurecr.io/boothmanager:0.1.55-passive-arm32v7",
               "createOptions": "{\"ExposedPorts\":{\"5678/tcp\":{}},\"HostConfig\":{\"Privileged\":true,\"Binds\":[\"/dev/:/dev/\",\"/sys/class/net/eth0/address:/MAC_ETHERNET\"],\"PortBindings\":{\"5678/tcp\":[{\"HostPort\":\"5678\"}]}}}"
             },
             "env": {
@@ -50,16 +50,16 @@
                 "value": 2
               },
               "DOOR_SENSOR_PIN": {
-                "value": 2
+                "value": 3
               },
               "ANT_USB_PORT": {
-                "value": "[\"ttyUSB2\"]"
+                "value": "[\"ttyUSB0\", \"ttyUSB1\", \"ttyUSB2\", \"ttyUSB3\", \"ttyUSB4\", \"ttyUSB5\", \"ttyUSB6\", \"ttyUSB7\"]"
               },
               "DMX_USB_PORT": {
-                "value": "/dev/ttyUSB1"
+                "value": "/dev/ttyUSB8"
               },
               "DMX_REF": {
-                "value": "DJ36"
+                "value": "luzRock"
               },
               "WAIT_TIME_WF": {
                 "value": 60
@@ -80,13 +80,13 @@
                 "value": "portal"
               },
               "WAIT_DURATION_ON_SITE": {
-                "value": 5
+                "value": 6
               },
               "TIME_TO_IDLE": {
-                "value": 8
+                "value": 300
               },
               "TIME_TO_WAIT_ON_SITE": {
-                "value": 3
+                "value": 1
               },
               "FUNCTION": {
                 "value": "portal"
@@ -98,7 +98,7 @@
                 "value": 3
               },
               "ANTENNA_TYPE": {
-                "value": "prueba"
+                "value": "default"
               },
               "ANTENNA_TYPE_PORT": {
                 "value": "/dev/ttyUSB2"

@@ -58,7 +58,7 @@
         },
         "modules": {
           "CabinaManager": {
-            "version": "0.1.50-passive",
+            "version": "0.1.49-passive",
             "type": "docker",
             "status": "running",
             "restartPolicy": "always",
