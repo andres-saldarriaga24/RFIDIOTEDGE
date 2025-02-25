@@ -37,12 +37,12 @@
         },
         "modules": {
           "CabinaManager": {
-            "version": "0.1.55-passive",
+            "version": "0.1.57-passive",
             "type": "docker",
             "status": "running",
             "restartPolicy": "always",
             "settings": {
-              "image": "wigacontaineriotedge.azurecr.io/boothmanager:0.1.55-passive-arm32v7",
+              "image": "wigacontaineriotedge.azurecr.io/boothmanager:0.1.57-passive-arm32v7",
               "createOptions": "{\"ExposedPorts\":{\"5678/tcp\":{}},\"HostConfig\":{\"Privileged\":true,\"Binds\":[\"/dev/:/dev/\",\"/sys/class/net/eth0/address:/MAC_ETHERNET\"],\"PortBindings\":{\"5678/tcp\":[{\"HostPort\":\"5678\"}]}}}"
             },
             "env": {
