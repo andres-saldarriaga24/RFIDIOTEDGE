@@ -1,0 +1,3 @@
+[submodule "modules/CabinaManager"]
+	path = modules/CabinaManager
+	url = git@github.com:wigausa/MachineGenericStates.git
