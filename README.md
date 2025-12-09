@@ -1,0 +1,2 @@
+# RFIDIOTEDGE
+Modulo de CabinaManager
